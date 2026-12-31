@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>selfinterview.ai — Interview Yourself. Get Better.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Hidden PDF File Input -->
+  <input type="file" id="resumeFileInput" accept=".pdf,application/pdf" hidden />
+
+  <!-- Drag & Drop Fullscreen Overlay -->
+  <div id="dropOverlay" class="drop-overlay hidden">
+    <div class="drop-overlay-card">
+      <div class="drop-overlay-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <path d="M12 18v-6"/>
+          <path d="M9 15l3-3 3 3"/>
+        </svg>
+      </div>
+      <h3>Drop your PDF resume</h3>
+      <p>Qwen 3.5 4B will extract your experience, skills, and projects locally</p>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none">
+              <defs>
+                <linearGradient id="micGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#60a5fa" />
+                  <stop offset="55%" stop-color="#818cf8" />
+                  <stop offset="100%" stop-color="#a855f7" />
+                </linearGradient>
+              </defs>
+              <rect x="12.5" y="4.5" width="11" height="17" rx="5.5" stroke="url(#micGrad)" stroke-width="2.2" fill="rgba(129,140,248,0.12)" />
+              <line x1="15.5" y1="10" x2="20.5" y2="10" stroke="url(#micGrad)" stroke-width="1.8" stroke-linecap="round" />
+              <line x1="15.5" y1="14" x2="20.5" y2="14" stroke="url(#micGrad)" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M8.5 16.5C8.5 21.75 12.75 26 18 26C23.25 26 27.5 21.75 27.5 16.5" stroke="url(#micGrad)" stroke-width="2.2" stroke-linecap="round" />
+              <line x1="18" y1="26" x2="18" y2="31" stroke="url(#micGrad)" stroke-width="2.2" stroke-linecap="round" />
+              <line x1="13" y1="31" x2="23" y2="31" stroke="url(#micGrad)" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="brand-name">selfinterview<span class="brand-accent">.ai</span></div>
+        </div>
+
+        <p class="brand-tagline">
+          Interview Yourself.<br />
+          Get Better.
+        </p>
+        <div class="tagline-bar"></div>
+
+        <nav class="nav-list" aria-label="Primary">
+          <button class="nav-item active" data-view="interview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M3 10.5L12 3l9 7.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Interview</span>
+          </button>
+
+          <button class="nav-item" data-view="transcript">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke-linejoin="round"/>
+              <polyline points="14 2 14 8 20 8" stroke-linejoin="round"/>
+              <line x1="8" y1="13" x2="16" y2="13" stroke-linecap="round"/>
+              <line x1="8" y1="17" x2="14" y2="17" stroke-linecap="round"/>
+            </svg>
+            <span>Transcript</span>
+          </button>
+
+          <button class="nav-item" data-view="settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+            <span>Settings</span>
+          </button>
+
+          <button class="nav-item" data-view="about">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9"/>
+              <line x1="12" y1="16" x2="12" y2="12" stroke-linecap="round"/>
+              <circle cx="12" cy="8.2" r="0.8" fill="currentColor" stroke="none"/>
+            </svg>
+            <span>About</span>
+          </button>
+        </nav>
+
+        <div class="offline-card">
+          <div class="offline-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="4" y="5" width="16" height="11" rx="2"/>
+              <path d="M2 19h20" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="offline-text">
+            <div class="offline-title">Offline</div>
+            <div class="offline-sub">Runs on your machine</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Decorative Purple Flowing Wave Ribbons -->
+      <div class="sidebar-waves" aria-hidden="true">
+        <svg viewBox="0 0 240 120" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="waveStroke" x1="0" y1="0" x2="240" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.7" />
+              <stop offset="50%" stop-color="#6366f1" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.1" />
+            </linearGradient>
+          </defs>
+          <path d="M-10,75 C40,20 110,95 170,65 C205,48 225,52 250,45" fill="none" stroke="url(#waveStroke)" stroke-width="1.2"/>
+          <path d="M-10,83 C45,28 115,102 175,72 C210,55 228,60 250,53" fill="none" stroke="url(#waveStroke)" stroke-width="1.05" opacity="0.85"/>
+          <path d="M-10,91 C50,36 120,109 180,79 C215,62 230,68 250,62" fill="none" stroke="url(#waveStroke)" stroke-width="0.95" opacity="0.7"/>
+          <path d="M-10,99 C55,44 125,116 185,86 C218,70 232,76 250,70" fill="none" stroke="url(#waveStroke)" stroke-width="0.85" opacity="0.55"/>
+          <path d="M-10,107 C60,52 130,122 190,94 C222,78 235,84 250,79" fill="none" stroke="url(#waveStroke)" stroke-width="0.75" opacity="0.4"/>
+          <path d="M-10,67 C35,12 105,88 165,58 C200,41 222,45 250,37" fill="none" stroke="url(#waveStroke)" stroke-width="0.9" opacity="0.6"/>
+        </svg>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="powered-card">
+          <div class="chip-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <rect x="7" y="7" width="10" height="10" rx="2"/>
+              <rect x="10" y="10" width="4" height="4" rx="0.8" fill="currentColor" opacity="0.35"/>
+              <path d="M9 3v4M12 3v4M15 3v4M9 17v4M12 17v4M15 17v4M3 9h4M3 12h4M3 15h4M17 9h4M17 12h4M17 15h4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="powered-info">
+            <div class="powered-label">Powered by</div>
+            <div class="powered-models">Qwen 3.5 4B + Kokoro-82M</div>
+            <div class="powered-meta">100% Local &bull; No API Keys</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="main-area">
+      <!-- ==================== INTERVIEW STUDIO VIEW ==================== -->
+      <section id="view-interview" class="view active interview-layout">
+        <!-- Center Stage -->
+        <div class="studio-stage">
+          <!-- Studio Ceiling Spotlights Arch -->
+          <div class="studio-lights" aria-hidden="true">
+            <div class="light-beam beam-1"></div>
+            <div class="light-beam beam-2"></div>
+            <div class="light-beam beam-3"></div>
+            <div class="light-beam beam-4"></div>
+            <div class="light-beam beam-5"></div>
+            <div class="light-beam beam-6"></div>
+            <div class="light-beam beam-7"></div>
+            <div class="ceiling-arc">
+              <span class="spot s1"></span>
+              <span class="spot s2"></span>
+              <span class="spot s3"></span>
+              <span class="spot s4"></span>
+              <span class="spot s5"></span>
+              <span class="spot s6"></span>
+              <span class="spot s7"></span>
+              <span class="spot s8"></span>
+            </div>
+          </div>
+
+          <!-- Top Resume Upload / Status Pill -->
+          <div class="top-bar">
+            <button id="resumeStatusPill" class="resume-pill state-empty" type="button" title="Click to upload your PDF resume">
+              <div class="resume-pill-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke-linejoin="round"/>
+                  <polyline points="14 2 14 8 20 8" stroke-linejoin="round"/>
+                  <line x1="8" y1="13" x2="16" y2="13" stroke-linecap="round"/>
+                  <line x1="8" y1="17" x2="13" y2="17" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="resume-pill-copy">
+                <div id="resumePillTitle" class="resume-pill-title">Upload Resume (PDF)</div>
+                <div id="resumePillSub" class="resume-pill-sub">Click or drag &amp; drop to prepare your AI clone</div>
+              </div>
+              <div id="resumePillBadge" class="resume-pill-badge">
+                <!-- Swapped dynamically between upload arrow, spinner, and green check -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 16V4M12 4l-4 4M12 4l4 4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </button>
+          </div>
+
+          <!-- Interactive 60fps Orb Canvas + Floating Name Pills -->
+          <div class="orb-arena">
+            <canvas id="stageCanvas"></canvas>
+
+            <!-- Floating Speaker Badges aligned over the two orbs -->
+            <div class="orb-badges">
+              <div id="interviewerBadge" class="orb-badge orb-badge-blue">
+                <span>Interviewer</span>
+                <span class="mini-bars" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i><i></i>
+                </span>
+              </div>
+              <div id="cloneBadge" class="orb-badge orb-badge-green">
+                <span>My Clone</span>
+                <svg class="sparkle-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path d="M10 1.5l1.9 5.6 5.6 1.9-5.6 1.9L10 16.5l-1.9-5.6L2.5 9l5.6-1.9L10 1.5z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Subtitle Box + Equalizer Strip -->
+          <div class="caption-zone">
+            <div id="captionBox" class="caption-box">
+              <p id="captionText" class="caption-text">
+                Upload your PDF resume above, then press <span class="hl-blue">Start Interview</span> to begin.
+              </p>
+            </div>
+            <canvas id="miniEqCanvas" class="mini-eq-canvas" width="380" height="32"></canvas>
+          </div>
+
+          <!-- 5-Step Progress Stepper -->
+          <div class="stepper" id="stepper" aria-label="Interview progress">
+            <div class="step" data-step="0">
+              <div class="step-node">1</div>
+              <div class="step-label">Intro</div>
+            </div>
+            <div class="step-line" data-line="0"><div class="step-line-fill"></div></div>
+
+            <div class="step" data-step="1">
+              <div class="step-node">2</div>
+              <div class="step-label">Tech Stack</div>
+            </div>
+            <div class="step-line" data-line="1"><div class="step-line-fill"></div></div>
+
+            <div class="step" data-step="2">
+              <div class="step-node">3</div>
+              <div class="step-label">Tech Question</div>
+            </div>
+            <div class="step-line" data-line="2"><div class="step-line-fill"></div></div>
+
+            <div class="step" data-step="3">
+              <div class="step-node">4</div>
+              <div class="step-label">Project</div>
+            </div>
+            <div class="step-line" data-line="3"><div class="step-line-fill"></div></div>
+
+            <div class="step" data-step="4">
+              <div class="step-node">5</div>
+              <div class="step-label">Why Hire Me</div>
+            </div>
+          </div>
+
+          <!-- Primary Action Controls -->
+          <div class="stage-controls">
+            <button id="primaryActionBtn" class="cta-btn" type="button">
+              <svg id="ctaIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/>
+              </svg>
+              <span id="ctaLabel">Start Interview</span>
+            </button>
+
+            <button id="secondaryActionBtn" class="secondary-btn hidden" type="button" title="Save or Reset">
+              <span id="secondaryLabel">Save Transcript</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Live Transcript Panel -->
+        <aside class="transcript-column">
+          <div class="transcript-panel">
+            <div class="transcript-header">
+              <div class="transcript-title-group">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke-linejoin="round"/>
+                  <polyline points="14 2 14 8 20 8" stroke-linejoin="round"/>
+                  <line x1="8" y1="13" x2="16" y2="13" stroke-linecap="round"/>
+                  <line x1="8" y1="17" x2="13" y2="17" stroke-linecap="round"/>
+                </svg>
+                <h2>Transcript</h2>
+              </div>
+
+              <button id="liveFilterBtn" class="live-badge" type="button" title="Toggle filter">
+                <span id="liveDot" class="live-dot"></span>
+                <span id="liveBadgeText">Live</span>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+
+            <div id="liveTranscriptFeed" class="transcript-feed">
+              <div class="transcript-empty">
+                <div class="empty-orbs">
+                  <span class="mini-orb mini-orb-blue"></span>
+                  <span class="mini-orb mini-orb-green"></span>
+                </div>
+                <p>Live conversation with timestamps will appear here as the interview runs.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Tip Card -->
+          <button id="tipReviewBtn" class="tip-card" type="button">
+            <div class="tip-bulb">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="tip-text">
+              <strong>Tip:</strong> Review your transcript anytime after the interview.
+            </div>
+            <svg class="tip-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </aside>
+      </section>
+
+      <!-- ==================== TRANSCRIPT REVIEW VIEW ==================== -->
+      <section id="view-transcript" class="view panel-view">
+        <div class="panel-header">
+          <div>
+            <h1>Interview Transcripts</h1>
+            <p class="panel-sub">Review, save, and export your completed AI self-interviews.</p>
+          </div>
+          <div class="panel-actions">
+            <button id="saveTranscriptNowBtn" class="glass-btn glass-btn-emerald" type="button">Save to Disk</button>
+            <button id="downloadTxtBtn" class="glass-btn" type="button">Download .txt</button>
+            <button id="copyTranscriptBtn" class="glass-btn" type="button">Copy</button>
+          </div>
+        </div>
+
+        <div class="transcript-review-grid">
+          <div class="glass-card review-current">
+            <div class="card-head">
+              <h3 id="reviewTitle">Current Session</h3>
+              <span id="reviewMeta" class="meta-pill">0 turns</span>
+            </div>
+            <div id="reviewFeed" class="review-feed">
+              <p class="muted-empty">Run an interview or select a saved transcript on the right to review it here.</p>
+            </div>
+          </div>
+
+          <div class="glass-card review-history">
+            <div class="card-head">
+              <h3>Saved Interviews</h3>
+              <button id="refreshSavedBtn" class="icon-mini-btn" type="button" title="Refresh">↻</button>
+            </div>
+            <div id="savedTranscriptList" class="saved-list">
+              <p class="muted-empty">No saved transcripts yet.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SETTINGS VIEW ==================== -->
+      <section id="view-settings" class="view panel-view">
+        <div class="panel-header">
+          <div>
+            <h1>Studio Settings</h1>
+            <p class="panel-sub">Configure local model inference, voice pacing, and inspect extracted resume data.</p>
+          </div>
+          <button id="settingsUploadBtn" class="glass-btn glass-btn-blue" type="button">Upload / Replace Resume</button>
+        </div>
+
+        <div class="settings-grid">
+          <div class="glass-card">
+            <h3>Extracted Resume Profile</h3>
+            <p class="card-desc">Parsed locally by Qwen 3.5 4B when you upload your PDF.</p>
+            <div id="profileInspector" class="profile-inspector">
+              <p class="muted-empty">Upload a PDF resume to inspect extracted name, skills, and projects.</p>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <h3>Local Audio &amp; Model Controls</h3>
+            <div class="setting-row">
+              <div>
+                <div class="setting-label">Ollama Model</div>
+                <div class="setting-hint">Used for both Interviewer &amp; My Clone</div>
+              </div>
+              <input id="modelInput" class="glass-input" type="text" value="qwen3.5:4b" />
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-label">Interviewer Voice</div>
+                <div class="setting-hint">Kokoro-82M voice for the blue Interviewer orb</div>
+              </div>
+              <select id="interviewerVoiceSelect" class="glass-input">
+                <option value="am_michael" selected>Michael (Male)</option>
+                <option value="am_onyx">Onyx (Deep Male)</option>
+                <option value="am_adam">Adam (Male)</option>
+                <option value="am_echo">Echo (Male)</option>
+                <option value="af_heart">Heart (Female)</option>
+                <option value="af_bella">Bella (Female)</option>
+                <option value="af_nova">Nova (Female)</option>
+              </select>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-label">My Clone Voice</div>
+                <div class="setting-hint">Kokoro-82M voice for your green AI Clone orb</div>
+              </div>
+              <select id="cloneVoiceSelect" class="glass-input">
+                <option value="am_fenrir" selected>Fenrir (Male)</option>
+                <option value="am_liam">Liam (Young Male)</option>
+                <option value="am_adam">Adam (Male)</option>
+                <option value="am_eric">Eric (Male)</option>
+                <option value="am_puck">Puck (Male)</option>
+                <option value="am_michael">Michael (Male)</option>
+                <option value="am_echo">Echo (Male)</option>
+                <option value="af_heart">Heart (Female)</option>
+              </select>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-label">Voice Playback Speed</div>
+                <div class="setting-hint">Adjust Kokoro-82M speech pacing</div>
+              </div>
+              <div class="range-wrap">
+                <input id="speedSlider" type="range" min="0.85" max="1.25" step="0.05" value="1.0" />
+                <span id="speedValue" class="mono-val">1.00x</span>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-label">Thinking Beat Between Turns</div>
+                <div class="setting-hint">Natural pause before the listening orb responds</div>
+              </div>
+              <div class="range-wrap">
+                <input id="beatSlider" type="range" min="200" max="1500" step="100" value="650" />
+                <span id="beatValue" class="mono-val">0.65s</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABOUT VIEW ==================== -->
+      <section id="view-about" class="view panel-view">
+        <div class="panel-header">
+          <div>
+            <h1>About selfinterview.ai</h1>
+            <p class="panel-sub">100% local AI interview studio — zero cloud API keys, zero data leaving your machine.</p>
+          </div>
+        </div>
+        <div class="about-grid">
+          <div class="glass-card">
+            <h3>How It Works</h3>
+            <ol class="about-steps">
+              <li><strong>Upload Resume:</strong> Drag &amp; drop any PDF resume directly into the studio.</li>
+              <li><strong>Resume Processing:</strong> Qwen 3.5 4B extracts your experience, skills, and projects locally via Ollama.</li>
+              <li><strong>5-Stage Interview:</strong> Intro &rarr; Tech Stack &rarr; Tech Question &rarr; Project &rarr; Why Hire Me.</li>
+              <li><strong>Dual Neural Voices:</strong> Kokoro-82M synthesizes distinct voices for the blue Interviewer orb and your emerald AI Clone.</li>
+              <li><strong>Live Audio-Reactive Visuals:</strong> Web Audio FFT drives real-time orb vibration, waveforms, and thinking animations.</li>
+            </ol>
+          </div>
+          <div class="glass-card">
+            <h3>Local Stack</h3>
+            <div class="stack-badges">
+              <span>FastAPI Backend</span>
+              <span>Ollama (Qwen 3.5 4B)</span>
+              <span>Kokoro-82M TTS</span>
+              <span>PyMuPDF</span>
+              <span>Web Audio API</span>
+              <span>HTML5 HiDPI Canvas</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+python-multipart
+ollama
+pymupdf
+kokoro
+soundfile
+sounddevice
+numpy
